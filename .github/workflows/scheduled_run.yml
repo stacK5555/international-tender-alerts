@@ -1,0 +1,41 @@
+name: Run International Tender Dispatcher
+
+on:
+  schedule:
+    # Runs twice daily at 03:45 UTC (09:15 AM IST) and 11:45 UTC (05:15 PM IST)
+    - cron: '45 3,11 * * *'
+  workflow_dispatch:
+
+jobs:
+  fetch-and-dispatch:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Tender Alert Engine
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py
+
+      - name: Commit Updated Seen IDs
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Automated: update processed tender IDs [skip ci]"
+          file_pattern: "seen_ids.json"
