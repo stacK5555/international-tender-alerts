@@ -3,7 +3,7 @@ name: Run International Tender Dispatcher
 on:
   schedule:
     # Runs twice daily at 03:45 UTC (09:15 AM IST) and 11:45 UTC (05:15 PM IST)
-    - cron: '45 3,11 * * *'
+    - cron: '45 3 * * *'
   workflow_dispatch:
 
 jobs:
