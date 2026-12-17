@@ -11,7 +11,7 @@ MAX_ENTRIES_PER_RUN = 10
 
 # Custom TED Europa RSS feed (expand this list later with other regional feeds)
 RSS_FEEDS = [
-    "https://ted.europa.eu/en/custom-rss?7655958",
+    "https://ted.europa.eu/en/custom-rss/-/custom-rss/generate?query=%28classification-cpv+IN+%2835311000+35311100+35311200+35311300+35311400%29+OR+%28classification-cpv+IN+%2835111000+35111510+44511000+39298900%29+AND+FT+%7E+%28sword*+OR+sabre*+OR+saber*+OR+cutlass*+OR+bayonet*+OR+scabbard*+OR+%22fire+axe%22+OR+%22fireman+axe%22+OR+%22crash+axe%22+OR+%22ceremonial+shield%22+OR+%22presentation+shield%22%29%29%29+AND+notice-type+IN+%28cn-standard+cn-social+pin-cfc-standard%29+SORT+BY+publication-number+DESC&title=Ceremonial+Swords+and+Fire+Axes&description=%28classification-cpv+IN+%2835311000+35311100+35311200+35311300+3531&fields=publication-date%2C+deadline-receipt-request%2C+notice-type&language=EN&scope=ACTIVE&limit=50&onlyLatestVersions=false",
 ]
 
 HEADERS = {
